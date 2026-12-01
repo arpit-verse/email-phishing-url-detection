@@ -1,0 +1,27 @@
+{
+  "manifest_version": 3,
+  "name": "Sentinel — URL Phishing Detector",
+  "short_name": "Sentinel",
+  "version": "0.1.0",
+  "description": "Analyze the currently active tab URL for phishing indicators on demand using the Sentinel detection API.",
+  "permissions": [
+    "activeTab"
+  ],
+  "host_permissions": [
+    "https://sentinel-api-9q4m.onrender.com/*"
+  ],
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "action": {
+    "default_title": "Analyze active tab with Sentinel",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  }
+}

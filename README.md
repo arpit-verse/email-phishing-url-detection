@@ -7,9 +7,10 @@ The backend downloads the two fixed public model artifacts at startup and verifi
 ## What is implemented
 
 - Email text normalization followed by a TF-IDF and Logistic Regression pipeline. The training code also evaluates Multinomial Naive Bayes.
-- URL classification with a Random Forest over 25 lexical and structural URL features. The model does not inspect page contents or reputation feeds.
+- URL classification with a Random Forest over 25 lexical and structural URL features. The model does not inspect page contents or reputation feeds, and is frozen for this release; because the training set lacks bare legitimate homepages, it can produce false positives on legitimate root domains such as `https://www.wikipedia.org` or `https://www.google.com`.
 - A FastAPI API with health, email-analysis, and URL-analysis endpoints.
-- A React/Vite interface. Overview activity and sample history remain visibly marked demo data; successful analysis requests use API predictions.
+- A React/Vite interface where Overview metrics, 24-hour activity, clean-result rate, and Scan History are computed from real API predictions persisted in browser `localStorage` (metadata only — no raw email content or full URLs are stored).
+- A Manifest V3 Chrome and Microsoft Edge browser extension in `browser-extension/` for on-demand active-tab URL scanning.
 
 ## Evaluation at a glance
 

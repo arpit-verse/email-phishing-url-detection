@@ -60,6 +60,16 @@ def _configured_cors_origins() -> list[str]:
     return origins
 
 
+def _file_matches_sha256(file_path: str, expected_sha256: str) -> bool:
+    if not os.path.isfile(file_path):
+        return False
+    digest = hashlib.sha256()
+    with open(file_path, "rb") as existing_file:
+        for chunk in iter(lambda: existing_file.read(1024 * 1024), b""):
+            digest.update(chunk)
+    return digest.hexdigest() == expected_sha256
+
+
 def prepare_model_artifacts(models_dir=None) -> None:
     """Download and verify both fixed model artifacts before replacing either."""
     destination_dir = EMAIL_MODEL_PATH.parent if models_dir is None else models_dir
@@ -70,6 +80,8 @@ def prepare_model_artifacts(models_dir=None) -> None:
     try:
         for filename, download_url, expected_sha256 in MODEL_DOWNLOADS:
             destination = os.path.join(destination_dir, filename)
+            if _file_matches_sha256(destination, expected_sha256):
+                continue
             temporary_path = None
             try:
                 digest = hashlib.sha256()

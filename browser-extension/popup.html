@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sentinel — URL Phishing Detector</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <main class="popup-shell">
+      <header class="brand-header">
+        <div class="brand-left">
+          <img class="brand-logo" src="icons/icon48.png" alt="Sentinel shield logo" width="32" height="32" />
+          <div class="brand-copy">
+            <strong>Sentinel</strong>
+            <span>URL PHISHING DETECTOR</span>
+          </div>
+        </div>
+        <span class="badge-live">ON-DEMAND</span>
+      </header>
+
+      <section class="card url-card">
+        <div class="card-label">CURRENT WEBSITE URL</div>
+        <p id="current-url" class="url-value">Reading active tab…</p>
+        <p id="url-note" class="url-note">
+          Sent only when you click Analyze Website. Nothing is stored.
+        </p>
+      </section>
+
+      <button id="analyze-btn" class="analyze-btn" type="button" disabled>
+        <span id="btn-spinner" class="spinner hidden" aria-hidden="true"></span>
+        <span id="btn-label">Analyze Website</span>
+      </button>
+
+      <section id="status-panel" class="card status-card hidden" aria-live="polite">
+        <div id="result-badge" class="result-badge"></div>
+        <h2 id="result-title" class="result-title"></h2>
+        <p id="result-subtitle" class="result-subtitle"></p>
+
+        <div id="prob-list" class="prob-list hidden">
+          <div class="prob-row">
+            <span>Phishing probability</span>
+            <strong id="phishing-prob">—</strong>
+          </div>
+          <div class="prob-row">
+            <span>Legitimate probability</span>
+            <strong id="legitimate-prob">—</strong>
+          </div>
+        </div>
+      </section>
+
+      <footer class="popup-footer">
+        <span>Sentinel API · No history stored</span>
+      </footer>
+    </main>
+    <script src="popup.js"></script>
+  </body>
+</html>
